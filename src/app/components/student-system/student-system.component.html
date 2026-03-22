@@ -1,0 +1,60 @@
+<section class="card card--wide">
+  <div class="card__header">
+    <div>
+      <span class="badge badge--purple">Mini CRUD & Pipes Example</span>
+      <h2 class="card__title">Student System</h2>
+      <p class="card__subtitle">Add students and track when they were added.</p>
+      <p class="card__subtitle">Pipes example: refresh date with uppercase name.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="grow">
+      <label class="label" for="student-name">Student name</label>
+      <input
+        id="student-name"
+        [(ngModel)]="name"
+        name="name"
+        placeholder="e.g. Juan Dela Cruz"
+        class="input"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="grow">
+      <label class="label" for="registration-date">Registration date</label>
+      <input
+        id="registration-date"
+        type="datetime-local"
+        [(ngModel)]="registrationDate"
+        name="registrationDate"
+        step="1"
+        class="input"
+      />
+    </div>
+
+    <button (click)="addStudent()" class="btn btn-purple" type="button">Add Registration</button>
+  </div>
+
+  <div *ngIf="success" class="alert alert--success">✅ Student added successfully!</div>
+
+  <ul class="student-list" *ngIf="students.length; else emptyState">
+    <h2 class="card__title">Student List</h2>
+    <li *ngFor="let student of students; let i = index" class="student-item">
+      <div>
+        <div class="student-name">{{ student.name | uppercase }}</div>
+        <div class="student-date">Today date: {{ student.date | date : "medium" }}</div>
+
+      </div>
+
+      <div class="student-actions">
+        <button (click)="refreshStudentDate(i)" class="btn btn-outline" type="button">Refresh date</button>
+        <button (click)="deleteStudent(i)" class="btn btn-ghost-danger" type="button">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <ng-template #emptyState>
+    <div class="card__subtitle" style="margin-top: 14px">No students yet. Add your first one above.</div>
+  </ng-template>
+</section>

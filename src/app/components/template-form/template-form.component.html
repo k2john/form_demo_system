@@ -1,0 +1,44 @@
+<section class="card">
+  <div class="card__header">
+    <div>
+      <span class="badge badge--blue">Template-driven</span>
+      <h2 class="card__title">Template Form</h2>
+      <p class="card__subtitle">Email validation using <code>ngModel</code>.</p>
+    </div>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="submit(f)" class="form" novalidate>
+    <div class="field">
+      <label class="label" for="tf-email">Email</label>
+      <input
+        id="tf-email"
+        name="email"
+        ngModel
+        #email="ngModel"
+        required
+        email
+        placeholder="name@example.com"
+        class="input"
+        [class.input--invalid]="email.invalid && email.touched"
+        autocomplete="email"
+        inputmode="email"
+      />
+
+      <div *ngIf="email.invalid && email.touched"
+       class="error">Please enter a valid email.
+      </div>
+
+
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Submit</button>
+      <button class="btn btn-outline" type="button" (click)="f.resetForm(); success = false">
+        Clear
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="success" class="alert alert--success">✅ Form submitted successfully!</div>
+  <div *ngIf="failed" class="alert alert--danger">❌ Please fill complete before submitting.</div>
+</section>

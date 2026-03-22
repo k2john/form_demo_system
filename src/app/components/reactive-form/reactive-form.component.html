@@ -1,0 +1,58 @@
+<section class="card">
+  <div class="card__header">
+    <div>
+      <span class="badge badge--green">Reactive Form</span>
+      <h2 class="card__title">Reactive Login System</h2>
+      <p class="card__subtitle">Uses <code>FormBuilder</code> + validators.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="login()" class="form" novalidate>
+    <div class="field">
+      <label class="label" for="rf-username">Username</label>
+      <input
+        id="rf-username"
+        formControlName="username"
+        placeholder="Enter username"
+        class="input"
+        [class.input--invalid]="form.controls['username'].invalid && form.controls['username'].touched"
+        autocomplete="username"
+      />
+
+      <div *ngIf="form.controls['username'].invalid && form.controls['username'].touched" class="error">
+        Username must be at least 3 characters.
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="rf-password">Password</label>
+      <input
+        id="rf-password"
+        type="password"
+        formControlName="password"
+        placeholder="Enter password"
+        class="input"
+        [class.input--invalid]="form.controls['password'].invalid && form.controls['password'].touched"
+        autocomplete="current-password"
+      />
+
+      <div *ngIf="form.controls['password'].invalid && form.controls['password'].touched" class="error">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">Login</button>
+      <button
+        class="btn btn-outline"
+        type="button"
+        (click)="form.reset(); success = false; error = false"
+      >
+        Clear
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="success" class="alert alert--success">✅ Login successful!</div>
+  <div *ngIf="error" class="alert alert--danger">❌ Please fix errors before submitting.</div>
+</section>
